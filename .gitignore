@@ -1,0 +1,20 @@
+﻿# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Віртуальні середовища
+.venv/
+venv/
+
+# Дані та великі файли (за потреби)
+*.csv
+*.zip
+*.pt
+*.pth
+*.h5
+*.pkl
+
+# IDE
+.vscode/
+.idea/
