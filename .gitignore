@@ -18,3 +18,7 @@ venv/
 # IDE
 .vscode/
 .idea/
+
+rundir/
+gearbolt/
+FashionMNIST/
