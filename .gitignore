@@ -3,34 +3,30 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 
-# Віртуальні середовища
+# Virtual environments
 .venv/
 venv/
 
-# Дані та великі файли (за потреби)
-*.csv
-*.zip
+# Heavy / generated artifacts
+chroma_db/
+voices/
+rundir/
+gearbolt/
+FashionMNIST/
+*.wav
+*.mp3
+*.opus
+*.onnx
+*.gguf
 *.pt
 *.pth
 *.h5
 *.pkl
+*.zip
+*.csv
 
 # IDE
 .vscode/
 .idea/
 
-rundir/
-gearbolt/
-FashionMNIST/
-# 3.3 generated artifacts
-module-03-generative-ai/3.3-voice-rag-assistant/assets/tts_*.wav
-module-03-generative-ai/3.3-voice-rag-assistant/assets/demo_speech_corrupted.wav
-module-03-generative-ai/3.3-voice-rag-assistant/assets/demo_speech.mp3
-module-03-generative-ai/3.3-voice-rag-assistant/assets/demo_speech.opus
-module-03-generative-ai/3.3-voice-rag-assistant/assets/input_*.txt
-module-03-generative-ai/3.3-voice-rag-assistant/assets/chroma_db/
-
-# heavy module-02 artifacts
-rundir/
-gearbolt/
-FashionMNIST/
+input_*.txt
