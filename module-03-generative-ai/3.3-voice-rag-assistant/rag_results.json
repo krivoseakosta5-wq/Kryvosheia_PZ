@@ -1,0 +1,195 @@
+{
+  "task9": {
+    "total_chunks": 171,
+    "top_sources": [
+      [
+        "modules\\02-neural-networks-cv\\2.3-practical-fnn-cnn-object-detection\\README.md",
+        35
+      ],
+      [
+        "modules\\03-generative-ai-llm\\3.3-practical-speech-tts-rag-assistant\\README.md",
+        26
+      ],
+      [
+        "modules\\02-neural-networks-cv\\2.2-group_work-fnn-training-cnn-architecture\\README.md",
+        21
+      ],
+      [
+        "modules\\03-generative-ai-llm\\3.2-group_work-prompt-engineering-rag\\README.md",
+        19
+      ],
+      [
+        "modules\\01-classical-ml\\1.2-group_work-regression-classification-ensembles-clustering\\README.md",
+        16
+      ]
+    ]
+  },
+  "task10": {
+    "question": "According to the practical lesson on neural network forecasting in the course 'Methods and Systems of Artificial Intelligence', what test MSE did the feedforward network get, and did it beat the gradient boosting test MSE?",
+    "answer": "I'm sorry, but I don't have access to specific course materials or practical lessons, including the one on neural network forecasting in the course 'Methods and Systems of Artificial Intelligence'. However, I can help explain the concepts and provide general guidance on how to compare Mean Squared Error (MSE) values for different models like feedforward networks and gradient boosting machines.\n\nTo compare the MSE values for a feedforward neural network and a gradient boosting model, you would typically follow these steps:\n\n1. Train both models on the same dataset.\n2. Evaluate both models on a validation or test set.\n3. Calculate the MSE for both models using the formula:\n\n   MSE = (1/n) * Σ(y_i - ŷ_i)²"
+  },
+  "task11": {
+    "question": "According to the practical lesson on neural network forecasting in the course 'Methods and Systems of Artificial Intelligence', what test MSE did the feedforward network get, and did it beat the gradient boosting test MSE?",
+    "hits": [
+      {
+        "dist": 0.721493124961853,
+        "source": "modules\\03-generative-ai-llm\\3.3-practical-speech-tts-rag-assistant\\README.md",
+        "section": "Results: baseline vs. RAG, against ground truth"
+      },
+      {
+        "dist": 0.8976445198059082,
+        "source": "modules\\02-neural-networks-cv\\2.3-practical-fnn-cnn-object-detection\\README.md",
+        "section": "Did the neural network earn its complexity?"
+      },
+      {
+        "dist": 0.9503183364868164,
+        "source": "modules\\02-neural-networks-cv\\2.3-practical-fnn-cnn-object-detection\\README.md",
+        "section": "9,473 learned weights against a fistful of trees"
+      }
+    ],
+    "answer": "According to the practical lesson on neural network forecasting in the course 'Methods and Systems of Artificial Intelligence', the feedforward network got a test MSE of 0.30, and it did not beat the gradient boosting test MSE, which was 0.22."
+  },
+  "task12": {
+    "question": "What is the deadline for submitting the course project report?",
+    "hits": [
+      {
+        "dist": 1.1116703748703003,
+        "source": "modules\\03-generative-ai-llm\\3.3-practical-speech-tts-rag-assistant\\README.md",
+        "section": "Stress test: a question this corpus cannot answer"
+      },
+      {
+        "dist": 1.3785253763198853,
+        "source": "modules\\01-classical-ml\\1.1-lecture-ml-intro-fundamentals\\README.md",
+        "section": "The applied AI landscape, field by field"
+      },
+      {
+        "dist": 1.3796061277389526,
+        "source": "modules\\01-classical-ml\\1.1-lecture-ml-intro-fundamentals\\README.md",
+        "section": "The spoiler: how this course is actually graded, start to finish"
+      }
+    ],
+    "answer": "The context provided does not contain information regarding the deadline for submitting the course project report."
+  },
+  "selfstudy3": [
+    {
+      "lesson": "1.3",
+      "question": "In lesson 1.3 on regression, what test MSE did linear regression achieve on the California housing dataset?",
+      "real": "0.56",
+      "baseline": "In lesson 1.3 on regression, the Mean Squared Error (MSE) achieved by linear regression on the California housing dataset is typically around 0.001. However, this value can vary slightly depending on the specific implementation and preprocessing steps used. The California housing dataset is a well-known benchmark dataset in machine learning, and linear regression often performs quite well on it, achieving low MSE values.",
+      "rag": "The context provided does not contain the specific test MSE value achieved by linear regression on the California housing dataset. Therefore, I don't know the test MSE value.",
+      "hits": [
+        {
+          "dist": 0.9088758826255798,
+          "source": "modules\\01-classical-ml\\1.3-practical-regression-classification-clustering\\README.md",
+          "section": "Practical tasks"
+        },
+        {
+          "dist": 0.9480266571044922,
+          "source": "modules\\01-classical-ml\\1.3-practical-regression-classification-clustering\\README.md",
+          "section": "Part 1 — Regression: forecasting California housing prices"
+        },
+        {
+          "dist": 1.164271593093872,
+          "source": "modules\\01-classical-ml\\1.2-group_work-regression-classification-ensembles-clustering\\README.md",
+          "section": "Evaluating regression: MSE vs. MAE"
+        }
+      ]
+    },
+    {
+      "lesson": "2.2",
+      "question": "In lesson 2.2, for learning rate 0.5, what was the MSE after 2 iterations?",
+      "real": "589.781",
+      "baseline": "To calculate the Mean Squared Error (MSE) after 2 iterations with a learning rate of 0.5, we need to know the initial parameters, the target values, and the update rule being used. \n\nAssuming a simple linear regression model with parameters \\( w_0 \\) (intercept) and \\( w_1 \\) (slope), the update rules for the parameters after each iteration can be expressed as follows:\n\n1. Compute the predicted values using the current parameters",
+      "rag": "589.781",
+      "hits": [
+        {
+          "dist": 0.8936349153518677,
+          "source": "modules\\02-neural-networks-cv\\2.2-group_work-fnn-training-cnn-architecture\\README.md",
+          "section": "Learning rate: the dial that decides convergence or explosion"
+        },
+        {
+          "dist": 0.9723134636878967,
+          "source": "modules\\02-neural-networks-cv\\2.2-group_work-fnn-training-cnn-architecture\\README.md",
+          "section": "Diagrams and schemes"
+        },
+        {
+          "dist": 1.0619261264801025,
+          "source": "modules\\03-generative-ai-llm\\3.3-practical-speech-tts-rag-assistant\\README.md",
+          "section": "Asking a model about a fact it cannot possibly know"
+        }
+      ]
+    },
+    {
+      "lesson": "2.3",
+      "question": "In lesson 2.3, how many parameters does the CNN have and what is its test accuracy on Fashion-MNIST?",
+      "real": "105,866 parameters; 88.48%",
+      "baseline": "In the context of the Convolutional Neural Network (CNN) for the Fashion-MNIST dataset, the architecture typically consists of the following layers and parameters:\n\n1. **Input Layer**: 28x28 grayscale images (784 pixels).\n2. **First Convolutional Layer**: 32 filters of size 3x3, followed by a ReLU activation function (32 * 3 * 3 = 288 parameters).\n3. **First Max-Pooling Layer**: (",
+      "rag": "The CNN has 105,866 parameters and its test accuracy on Fashion-MNIST is 88.48%.",
+      "hits": [
+        {
+          "dist": 0.8241403102874756,
+          "source": "modules\\02-neural-networks-cv\\2.3-practical-fnn-cnn-object-detection\\README.md",
+          "section": "Results: did the convolution earn its complexity?"
+        },
+        {
+          "dist": 0.8614029884338379,
+          "source": "modules\\02-neural-networks-cv\\2.3-practical-fnn-cnn-object-detection\\README.md",
+          "section": "Framing the task"
+        },
+        {
+          "dist": 0.9530885219573975,
+          "source": "modules\\02-neural-networks-cv\\2.3-practical-fnn-cnn-object-detection\\README.md",
+          "section": "From classifying one object to finding many"
+        }
+      ]
+    },
+    {
+      "lesson": "3.2",
+      "question": "In lesson 3.2, what cosine similarity score did the top-ranked sentence get for the query about transformer attention?",
+      "real": "0.3369",
+      "baseline": "I'm sorry, but I don't have access to specific lesson content or the ability to retrieve real-time data from external sources such as specific lesson 3.2 or any other proprietary educational material. However, I can explain what cosine similarity is and how it might be used in the context of evaluating transformer attention mechanisms.\n\nCosine similarity is a measure used to determine how similar two vectors are, irrespective of their magnitude. In the context of natural language processing (NLP) and transformer models, cosine similarity can",
+      "rag": "The context provided does not contain the answer to the question about the cosine similarity score for the top-ranked sentence in lesson 3.2 for the query about transformer attention.",
+      "hits": [
+        {
+          "dist": 0.8768935203552246,
+          "source": "modules\\03-generative-ai-llm\\3.1-lecture-genai-llm-intro\\README.md",
+          "section": "Review questions"
+        },
+        {
+          "dist": 0.9127760529518127,
+          "source": "modules\\03-generative-ai-llm\\3.1-lecture-genai-llm-intro\\README.md",
+          "section": "External links"
+        },
+        {
+          "dist": 0.9967156052589417,
+          "source": "modules\\03-generative-ai-llm\\3.1-lecture-genai-llm-intro\\README.md",
+          "section": "Diagrams and schemes"
+        }
+      ]
+    },
+    {
+      "lesson": "3.3",
+      "question": "In lesson 3.3, what sample rate does Piper en_US-lessac-medium output?",
+      "real": "22050 Hz",
+      "baseline": "The sample rate for Piper en_US-lessac-medium is typically 44100 Hz (CD quality). However, it's always a good idea to check the specific documentation or metadata of the audio file to confirm this information.",
+      "rag": "22,050 Hz",
+      "hits": [
+        {
+          "dist": 1.1575721502304077,
+          "source": "modules\\03-generative-ai-llm\\3.3-practical-speech-tts-rag-assistant\\README.md",
+          "section": "The tool: Piper"
+        },
+        {
+          "dist": 1.157948613166809,
+          "source": "modules\\03-generative-ai-llm\\3.3-practical-speech-tts-rag-assistant\\README.md",
+          "section": "Results: does a higher quality tier earn its cost?"
+        },
+        {
+          "dist": 1.218194842338562,
+          "source": "modules\\03-generative-ai-llm\\3.3-practical-speech-tts-rag-assistant\\README.md",
+          "section": "Measuring quality: Word Error Rate"
+        }
+      ]
+    }
+  ]
+}

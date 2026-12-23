@@ -1,0 +1,244 @@
+
+======================================================================
+TASK 1-2: faster-whisper tiny/base/small
+======================================================================
+
+======================================================================
+TASK 1-2: faster-whisper tiny/base/small
+======================================================================
+
+--- tiny.en ---
+time: 0.65s | WER: 0.0000
+transcript: Attention lets a transformer look at every word in a sentence at once. This is different from an older recurrent network, which reads text one word at a time. Modern speech recognition systems also rely on this same transformer architecture to convert spoken audio into written text.
+diffs: []
+
+--- base.en ---
+time: 0.98s | WER: 0.0000
+transcript: Attention lets a transformer look at every word in a sentence at once. This is different from an older recurrent network, which reads text one word at a time. Modern speech recognition systems also rely on this same transformer architecture to convert spoken audio into written text.
+diffs: []
+
+--- small.en ---
+time: 3.55s | WER: 0.0000
+transcript: Attention lets a transformer look at every word in a sentence at once. This is different from an older recurrent network, which reads text one word at a time. Modern speech recognition systems also rely on this same transformer architecture to convert spoken audio into written text.
+diffs: []
+
+======================================================================
+TASK 3: corrupted audio + base.en
+======================================================================
+corrupted WER: 0.0638, time 1.26s
+transcript: Attention, let's a transformer look at every word in a sentence at once. This is different from an older recurrent network, which reads text one word at a time. Modern speech recognition systems also rely on the same transformer architecture to convert spoken audio into written text.
+diffs: [('replace', 'Attention lets', "Attention, let's"), ('replace', 'this', 'the')]
+
+======================================================================
+TASK 4: model choice
+======================================================================
+{
+  "a_live_subtitles": "speed -> tiny.en or base.en",
+  "b_archive_lecture": "accuracy -> small.en",
+  "c_on_device_voice": "speed/energy -> tiny.en"
+}
+
+======================================================================
+TASK 5-6: Piper low/medium/high
+======================================================================
+{"voice": "en_US-lessac-low", "sr": 16000, "duration_s": 16.08, "synth_time_s": 5.907571499992628, "rtf": 0.3673862873129744, "size_kb": 502.54296875, "wav": "C:\\Users\\Костя\\artificial-systems-solutions\\module-03-generative-ai\\3.3-voice-rag-assistant\\assets\\tts_en_US-lessac-low.wav"}
+{"voice": "en_US-lessac-medium", "sr": 22050, "duration_s": 16.23074829931973, "synth_time_s": 1.9784518999949796, "rtf": 0.12189529795603457, "size_kb": 699.04296875, "wav": "C:\\Users\\Костя\\artificial-systems-solutions\\module-03-generative-ai\\3.3-voice-rag-assistant\\assets\\tts_en_US-lessac-medium.wav"}
+{"voice": "en_US-lessac-high", "sr": 22050, "duration_s": 15.882448979591837, "synth_time_s": 4.600814499994158, "rtf": 0.28967916131233773, "size_kb": 684.04296875, "wav": "C:\\Users\\Костя\\artificial-systems-solutions\\module-03-generative-ai\\3.3-voice-rag-assistant\\assets\\tts_en_US-lessac-high.wav"}
+
+======================================================================
+TASK 7: TTS -> STT (base.en)
+======================================================================
+en_US-lessac-low: WER=0.0213, transcript=Attention lets a transformer look at every word in a sentence at once. This is different from an older recurrent network, which reads text one word at a time. Modern speech recognition systems also rely on the same transformer architecture to convert spoken audio into written text.
+en_US-lessac-medium: WER=0.0638, transcript=Attention lets a Transformer look at every word in a sentence at once. This is different from an older recurrent network, which reads text one word at a time. Modern speech recognition systems also rely on the same Transformer architecture to convert spoken audio into written text.
+en_US-lessac-high: WER=0.0638, transcript=Attention lets a Transformer look at every word in a sentence at once. This is different from an older recurrent network, which reads text one word at a time. Modern speech recognition systems also rely on the same Transformer architecture to convert spoken audio into written text.
+
+======================================================================
+TASK 8: another Piper voice
+======================================================================
+another voice: {"voice": "en_US-amy-medium", "sr": 22050, "duration_s": 18.44825396825397, "synth_time_s": 1.9934083999978611, "rtf": 0.10805404150594132, "size_kb": 794.54296875, "wav": "C:\\Users\\Костя\\artificial-systems-solutions\\module-03-generative-ai\\3.3-voice-rag-assistant\\assets\\tts_en_US-amy-medium.wav"}
+
+======================================================================
+SELF-STUDY 1: WAV/MP3/Opus + tiny.en
+======================================================================
+ffmpeg: None
+ffmpeg not found; skipped conversions
+
+======================================================================
+SELF-STUDY 2: Kokoro install dry-run
+======================================================================
+):
+    File "C:\Users\Костя\AppData\Local\Temp\pip-install-slvcyrnd\numpy_bedd03fd46c4494fa7c63e4b3a53962e\vendored-meson\meson\mesonbuild\mesonmain.py", line 194, in run
+      return options.run_func(options)
+             ~~~~~~~~~~~~~~~~^^^^^^^^^
+    File "C:\Users\Костя\AppData\Local\Temp\pip-install-slvcyrnd\numpy_bedd03fd46c4494fa7c63e4b3a53962e\vendored-meson\meson\mesonbuild\msetup.py", line 358, in run
+      app.generate()
+      ~~~~~~~~~~~~^^
+    File "C:\Users\Костя\AppData\Local\Temp\pip-install-slvcyrnd\numpy_bedd03fd46c4494fa7c63e4b3a53962e\vendored-meson\meson\mesonbuild\msetup.py", line 178, in generate
+      env = environment.Environment(self.source_dir, self.build_dir, self.options)
+    File "C:\Users\Костя\AppData\Local\Temp\pip-install-slvcyrnd\numpy_bedd03fd46c4494fa7c63e4b3a53962e\vendored-meson\meson\mesonbuild\environment.py", line 571, in __init__
+      config = coredata.parse_machine_files(self.coredata.config_files)
+    File "C:\Users\Костя\AppData\Local\Temp\pip-install-slvcyrnd\numpy_bedd03fd46c4494fa7c63e4b3a53962e\vendored-meson\meson\mesonbuild\coredata.py", line 1032, in parse_machine_files
+      parser = MachineFileParser(filenames)
+    File "C:\Users\Костя\AppData\Local\Temp\pip-install-slvcyrnd\numpy_bedd03fd46c4494fa7c63e4b3a53962e\vendored-meson\meson\mesonbuild\coredata.py", line 973, in __init__
+      self.parser.read(filenames)
+      ~~~~~~~~~~~~~~~~^^^^^^^^^^^
+    File "C:\Users\Костя\AppData\Local\Temp\pip-install-slvcyrnd\numpy_bedd03fd46c4494fa7c63e4b3a53962e\vendored-meson\meson\mesonbuild\coredata.py", line 960, in read
+      return super().read(filenames, encoding)
+             ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\Костя\AppData\Local\Programs\Python\Python313\Lib\configparser.py", line 735, in read
+      self._read(fp, filename)
+      ~~~~~~~~~~^^^^^^^^^^^^^^
+    File "C:\Users\Костя\AppData\Local\Programs\Python\Python313\Lib\configparser.py", line 1050, in _read
+      ParsingError._raise_all(self._read_inner(fp, fpname))
+                              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+    File "C:\Users\Костя\AppData\Local\Programs\Python\Python313\Lib\configparser.py", line 1058, in _read_inner
+      for st.lineno, line in enumerate(map(Line, fp), start=1):
+                             ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+    File "<frozen codecs>", line 325, in decode
+  UnicodeDecodeError: 'utf-8' codec can't decode byte 0xca in position 33: invalid continuation byte
+  
+  ERROR: Unhandled python exception
+  
+      This is a Meson bug and should be reported!
+  [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+
+[notice] A new release of pip is available: 24.2 -> 26.3.1
+[notice] To update, run: python.exe -m pip install --upgrade pip
+error: metadata-generation-failed
+
+Encountered error while generating package metadata.
+
+See above for output.
+
+note: This is an issue with the package mentioned above, not pip.
+hint: See above for details.
+
+
+Saved speech_results.json
+
+======================================================================
+TASK 9: build RAG index
+======================================================================
+Lesson files indexed: 9
+Total chunks: 171
+Index built at C:\Users\РљРѕСЃС‚СЏ\artificial-systems-course\modules\03-generative-ai-llm\3.3-practical-speech-tts-rag-assistant\assets\chroma_db/
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|в–€в–€в–€в–€в–€в–€в–€в–€в–€в–€| 103/103 [00:00<00:00, 2621.38it/s]
+
+Total chunks: 171
+Top sources: [('modules\\02-neural-networks-cv\\2.3-practical-fnn-cnn-object-detection\\README.md', 35), ('modules\\03-generative-ai-llm\\3.3-practical-speech-tts-rag-assistant\\README.md', 26), ('modules\\02-neural-networks-cv\\2.2-group_work-fnn-training-cnn-architecture\\README.md', 21), ('modules\\03-generative-ai-llm\\3.2-group_work-prompt-engineering-rag\\README.md', 19), ('modules\\01-classical-ml\\1.2-group_work-regression-classification-ensembles-clustering\\README.md', 16)]
+Loading Phi-4-mini GGUF...
+
+======================================================================
+TASK 9: build RAG index
+======================================================================
+Lesson files indexed: 9
+Total chunks: 171
+Index built at C:\Users\РљРѕСЃС‚СЏ\artificial-systems-course\modules\03-generative-ai-llm\3.3-practical-speech-tts-rag-assistant\assets\chroma_db/
+
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|в–€в–€в–€в–€в–€в–€в–€в–€в–€в–€| 103/103 [00:00<00:00, 2021.78it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Total chunks: 171
+Top sources: [('modules\\02-neural-networks-cv\\2.3-practical-fnn-cnn-object-detection\\README.md', 35), ('modules\\03-generative-ai-llm\\3.3-practical-speech-tts-rag-assistant\\README.md', 26), ('modules\\02-neural-networks-cv\\2.2-group_work-fnn-training-cnn-architecture\\README.md', 21), ('modules\\03-generative-ai-llm\\3.2-group_work-prompt-engineering-rag\\README.md', 19), ('modules\\01-classical-ml\\1.2-group_work-regression-classification-ensembles-clustering\\README.md', 16)]
+Loading Phi-4-mini GGUF...
+
+======================================================================
+TASK 9: build RAG index
+======================================================================
+Lesson files indexed: 9
+Total chunks: 171
+Index built at C:\Users\РљРѕСЃС‚СЏ\artificial-systems-course\modules\03-generative-ai-llm\3.3-practical-speech-tts-rag-assistant\assets\chroma_db/
+
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|в–€в–€в–€в–€в–€в–€в–€в–€в–€в–€| 103/103 [00:00<00:00, 1642.94it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Total chunks: 171
+Top sources: [('modules\\02-neural-networks-cv\\2.3-practical-fnn-cnn-object-detection\\README.md', 35), ('modules\\03-generative-ai-llm\\3.3-practical-speech-tts-rag-assistant\\README.md', 26), ('modules\\02-neural-networks-cv\\2.2-group_work-fnn-training-cnn-architecture\\README.md', 21), ('modules\\03-generative-ai-llm\\3.2-group_work-prompt-engineering-rag\\README.md', 19), ('modules\\01-classical-ml\\1.2-group_work-regression-classification-ensembles-clustering\\README.md', 16)]
+Loading Phi-4-mini GGUF...
+
+======================================================================
+TASK 10: baseline without RAG
+======================================================================
+Q: According to the practical lesson on neural network forecasting in the course 'Methods and Systems of Artificial Intelligence', what test MSE did the feedforward network get, and did it beat the gradient boosting test MSE?
+A: I'm sorry, but I don't have access to specific course materials or practical lessons, including the one on neural network forecasting in the course 'Methods and Systems of Artificial Intelligence'. However, I can help explain the concepts and provide general guidance on how to compare Mean Squared Error (MSE) values for different models like feedforward networks and gradient boosting machines.
+
+To compare the MSE values for a feedforward neural network and a gradient boosting model, you would typically follow these steps:
+
+1. Train both models on the same dataset.
+2. Evaluate both models on a validation or test set.
+3. Calculate the MSE for both models using the formula:
+
+   MSE = (1/n) * Σ(y_i - ŷ_i)²
+
+======================================================================
+TASK 11: RAG answer
+======================================================================
+dist=0.7215 source=modules\03-generative-ai-llm\3.3-practical-speech-tts-rag-assistant\README.md section=Results: baseline vs. RAG, against ground truth
+dist=0.8976 source=modules\02-neural-networks-cv\2.3-practical-fnn-cnn-object-detection\README.md section=Did the neural network earn its complexity?
+dist=0.9503 source=modules\02-neural-networks-cv\2.3-practical-fnn-cnn-object-detection\README.md section=9,473 learned weights against a fistful of trees
+RAG answer: According to the practical lesson on neural network forecasting in the course 'Methods and Systems of Artificial Intelligence', the feedforward network got a test MSE of 0.30, and it did not beat the gradient boosting test MSE, which was 0.22.
+
+======================================================================
+TASK 12: out-of-corpus question
+======================================================================
+dist=1.1117 source=modules\03-generative-ai-llm\3.3-practical-speech-tts-rag-assistant\README.md section=Stress test: a question this corpus cannot answer
+dist=1.3785 source=modules\01-classical-ml\1.1-lecture-ml-intro-fundamentals\README.md section=The applied AI landscape, field by field
+dist=1.3796 source=modules\01-classical-ml\1.1-lecture-ml-intro-fundamentals\README.md section=The spoiler: how this course is actually graded, start to finish
+Q: What is the deadline for submitting the course project report?
+A: The context provided does not contain information regarding the deadline for submitting the course project report.
+
+======================================================================
+SELF-STUDY 3: 5 questions baseline vs RAG
+======================================================================
+
+--- 1.3 ---
+Q: In lesson 1.3 on regression, what test MSE did linear regression achieve on the California housing dataset?
+REAL: 0.56
+BASE: In lesson 1.3 on regression, the Mean Squared Error (MSE) achieved by linear regression on the California housing dataset is typically around 0.001. However, this value can vary slightly depending on the specific implementation and preprocessing steps used. The California housing dataset is a well-known benchmark dataset in machine learning, and linear regression often performs quite well on it, achieving low MSE values.
+RAG: The context provided does not contain the specific test MSE value achieved by linear regression on the California housing dataset. Therefore, I don't know the test MSE value.
+
+--- 2.2 ---
+Q: In lesson 2.2, for learning rate 0.5, what was the MSE after 2 iterations?
+REAL: 589.781
+BASE: To calculate the Mean Squared Error (MSE) after 2 iterations with a learning rate of 0.5, we need to know the initial parameters, the target values, and the update rule being used. 
+
+Assuming a simple linear regression model with parameters \( w_0 \) (intercept) and \( w_1 \) (slope), the update rules for the parameters after each iteration can be expressed as follows:
+
+1. Compute the predicted values using the current parameters
+RAG: 589.781
+
+--- 2.3 ---
+Q: In lesson 2.3, how many parameters does the CNN have and what is its test accuracy on Fashion-MNIST?
+REAL: 105,866 parameters; 88.48%
+BASE: In the context of the Convolutional Neural Network (CNN) for the Fashion-MNIST dataset, the architecture typically consists of the following layers and parameters:
+
+1. **Input Layer**: 28x28 grayscale images (784 pixels).
+2. **First Convolutional Layer**: 32 filters of size 3x3, followed by a ReLU activation function (32 * 3 * 3 = 288 parameters).
+3. **First Max-Pooling Layer**: (
+RAG: The CNN has 105,866 parameters and its test accuracy on Fashion-MNIST is 88.48%.
+
+--- 3.2 ---
+Q: In lesson 3.2, what cosine similarity score did the top-ranked sentence get for the query about transformer attention?
+REAL: 0.3369
+BASE: I'm sorry, but I don't have access to specific lesson content or the ability to retrieve real-time data from external sources such as specific lesson 3.2 or any other proprietary educational material. However, I can explain what cosine similarity is and how it might be used in the context of evaluating transformer attention mechanisms.
+
+Cosine similarity is a measure used to determine how similar two vectors are, irrespective of their magnitude. In the context of natural language processing (NLP) and transformer models, cosine similarity can
+RAG: The context provided does not contain the answer to the question about the cosine similarity score for the top-ranked sentence in lesson 3.2 for the query about transformer attention.
+
+--- 3.3 ---
+Q: In lesson 3.3, what sample rate does Piper en_US-lessac-medium output?
+REAL: 22050 Hz
+BASE: The sample rate for Piper en_US-lessac-medium is typically 44100 Hz (CD quality). However, it's always a good idea to check the specific documentation or metadata of the audio file to confirm this information.
+RAG: 22,050 Hz
+
+Saved rag_results.json

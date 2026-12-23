@@ -1,0 +1,175 @@
+{
+  "asr": [
+    {
+      "model": "tiny.en",
+      "time_s": 0.6546256000001449,
+      "wer": 0.0,
+      "transcript": "Attention lets a transformer look at every word in a sentence at once. This is different from an older recurrent network, which reads text one word at a time. Modern speech recognition systems also rely on this same transformer architecture to convert spoken audio into written text.",
+      "diffs": []
+    },
+    {
+      "model": "base.en",
+      "time_s": 0.9779083000030369,
+      "wer": 0.0,
+      "transcript": "Attention lets a transformer look at every word in a sentence at once. This is different from an older recurrent network, which reads text one word at a time. Modern speech recognition systems also rely on this same transformer architecture to convert spoken audio into written text.",
+      "diffs": []
+    },
+    {
+      "model": "small.en",
+      "time_s": 3.549897899996722,
+      "wer": 0.0,
+      "transcript": "Attention lets a transformer look at every word in a sentence at once. This is different from an older recurrent network, which reads text one word at a time. Modern speech recognition systems also rely on this same transformer architecture to convert spoken audio into written text.",
+      "diffs": []
+    }
+  ],
+  "task3": {
+    "wer": 0.06382978723404255,
+    "transcript": "Attention, let's a transformer look at every word in a sentence at once. This is different from an older recurrent network, which reads text one word at a time. Modern speech recognition systems also rely on the same transformer architecture to convert spoken audio into written text.",
+    "diffs": [
+      [
+        "replace",
+        "Attention lets",
+        "Attention, let's"
+      ],
+      [
+        "replace",
+        "this",
+        "the"
+      ]
+    ]
+  },
+  "tts": [
+    {
+      "voice": "en_US-lessac-low",
+      "sr": 16000,
+      "duration_s": 16.08,
+      "synth_time_s": 5.907571499992628,
+      "rtf": 0.3673862873129744,
+      "size_kb": 502.54296875,
+      "wav": "C:\\Users\\Костя\\artificial-systems-solutions\\module-03-generative-ai\\3.3-voice-rag-assistant\\assets\\tts_en_US-lessac-low.wav"
+    },
+    {
+      "voice": "en_US-lessac-medium",
+      "sr": 22050,
+      "duration_s": 16.23074829931973,
+      "synth_time_s": 1.9784518999949796,
+      "rtf": 0.12189529795603457,
+      "size_kb": 699.04296875,
+      "wav": "C:\\Users\\Костя\\artificial-systems-solutions\\module-03-generative-ai\\3.3-voice-rag-assistant\\assets\\tts_en_US-lessac-medium.wav"
+    },
+    {
+      "voice": "en_US-lessac-high",
+      "sr": 22050,
+      "duration_s": 15.882448979591837,
+      "synth_time_s": 4.600814499994158,
+      "rtf": 0.28967916131233773,
+      "size_kb": 684.04296875,
+      "wav": "C:\\Users\\Костя\\artificial-systems-solutions\\module-03-generative-ai\\3.3-voice-rag-assistant\\assets\\tts_en_US-lessac-high.wav"
+    }
+  ],
+  "task7": [
+    {
+      "voice": "en_US-lessac-low",
+      "wer": 0.02127659574468085,
+      "transcript": "Attention lets a transformer look at every word in a sentence at once. This is different from an older recurrent network, which reads text one word at a time. Modern speech recognition systems also rely on the same transformer architecture to convert spoken audio into written text.",
+      "diffs": [
+        [
+          "replace",
+          "this",
+          "the"
+        ]
+      ]
+    },
+    {
+      "voice": "en_US-lessac-medium",
+      "wer": 0.06382978723404255,
+      "transcript": "Attention lets a Transformer look at every word in a sentence at once. This is different from an older recurrent network, which reads text one word at a time. Modern speech recognition systems also rely on the same Transformer architecture to convert spoken audio into written text.",
+      "diffs": [
+        [
+          "replace",
+          "transformer",
+          "Transformer"
+        ],
+        [
+          "replace",
+          "this",
+          "the"
+        ],
+        [
+          "replace",
+          "transformer",
+          "Transformer"
+        ]
+      ]
+    },
+    {
+      "voice": "en_US-lessac-high",
+      "wer": 0.06382978723404255,
+      "transcript": "Attention lets a Transformer look at every word in a sentence at once. This is different from an older recurrent network, which reads text one word at a time. Modern speech recognition systems also rely on the same Transformer architecture to convert spoken audio into written text.",
+      "diffs": [
+        [
+          "replace",
+          "transformer",
+          "Transformer"
+        ],
+        [
+          "replace",
+          "this",
+          "the"
+        ],
+        [
+          "replace",
+          "transformer",
+          "Transformer"
+        ]
+      ]
+    }
+  ],
+  "task8": {
+    "voice": "en_US-amy-medium",
+    "sr": 22050,
+    "duration_s": 18.44825396825397,
+    "synth_time_s": 1.9934083999978611,
+    "rtf": 0.10805404150594132,
+    "size_kb": 794.54296875,
+    "wav": "C:\\Users\\Костя\\artificial-systems-solutions\\module-03-generative-ai\\3.3-voice-rag-assistant\\assets\\tts_en_US-amy-medium.wav"
+  },
+  "selfstudy1": {
+    "ffmpeg": false,
+    "method": "PyAV (av) transcode",
+    "sizes": {
+      "wav": 705068,
+      "mp3": 128540,
+      "opus": 196781
+    },
+    "results": {
+      "wav": {
+        "wer": 0.0,
+        "time_s": 0.6483713000052376,
+        "transcript": "Attention lets a transformer look at every word in a sentence at once. This is different from an older recurrent network, which reads text one word at a time. Modern speech recognition systems also rely on this same transformer architecture to convert spoken audio into written text.",
+        "diffs": []
+      },
+      "mp3": {
+        "wer": 0.0,
+        "time_s": 0.5821195000025909,
+        "transcript": "Attention lets a transformer look at every word in a sentence at once. This is different from an older recurrent network, which reads text one word at a time. Modern speech recognition systems also rely on this same transformer architecture to convert spoken audio into written text.",
+        "diffs": []
+      },
+      "opus": {
+        "wer": 0.0,
+        "time_s": 0.926441599993268,
+        "transcript": "Attention lets a transformer look at every word in a sentence at once. This is different from an older recurrent network, which reads text one word at a time. Modern speech recognition systems also rely on this same transformer architecture to convert spoken audio into written text.",
+        "diffs": []
+      }
+    }
+  },
+  "selfstudy2": {
+    "python": "3.13.0 (tags/v3.13.0:60403a5, Oct  7 2024, 09:38:07) [MSC v.1941 64 bit (AMD64)]",
+    "kokoro_dry_run": "):\n    File \"C:\\Users\\Костя\\AppData\\Local\\Temp\\pip-install-slvcyrnd\\numpy_bedd03fd46c4494fa7c63e4b3a53962e\\vendored-meson\\meson\\mesonbuild\\mesonmain.py\", line 194, in run\n      return options.run_func(options)\n             ~~~~~~~~~~~~~~~~^^^^^^^^^\n    File \"C:\\Users\\Костя\\AppData\\Local\\Temp\\pip-install-slvcyrnd\\numpy_bedd03fd46c4494fa7c63e4b3a53962e\\vendored-meson\\meson\\mesonbuild\\msetup.py\", line 358, in run\n      app.generate()\n      ~~~~~~~~~~~~^^\n    File \"C:\\Users\\Костя\\AppData\\Local\\Temp\\pip-install-slvcyrnd\\numpy_bedd03fd46c4494fa7c63e4b3a53962e\\vendored-meson\\meson\\mesonbuild\\msetup.py\", line 178, in generate\n      env = environment.Environment(self.source_dir, self.build_dir, self.options)\n    File \"C:\\Users\\Костя\\AppData\\Local\\Temp\\pip-install-slvcyrnd\\numpy_bedd03fd46c4494fa7c63e4b3a53962e\\vendored-meson\\meson\\mesonbuild\\environment.py\", line 571, in __init__\n      config = coredata.parse_machine_files(self.coredata.config_files)\n    File \"C:\\Users\\Костя\\AppData\\Local\\Temp\\pip-install-slvcyrnd\\numpy_bedd03fd46c4494fa7c63e4b3a53962e\\vendored-meson\\meson\\mesonbuild\\coredata.py\", line 1032, in parse_machine_files\n      parser = MachineFileParser(filenames)\n    File \"C:\\Users\\Костя\\AppData\\Local\\Temp\\pip-install-slvcyrnd\\numpy_bedd03fd46c4494fa7c63e4b3a53962e\\vendored-meson\\meson\\mesonbuild\\coredata.py\", line 973, in __init__\n      self.parser.read(filenames)\n      ~~~~~~~~~~~~~~~~^^^^^^^^^^^\n    File \"C:\\Users\\Костя\\AppData\\Local\\Temp\\pip-install-slvcyrnd\\numpy_bedd03fd46c4494fa7c63e4b3a53962e\\vendored-meson\\meson\\mesonbuild\\coredata.py\", line 960, in read\n      return super().read(filenames, encoding)\n             ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n    File \"C:\\Users\\Костя\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\configparser.py\", line 735, in read\n      self._read(fp, filename)\n      ~~~~~~~~~~^^^^^^^^^^^^^^\n    File \"C:\\Users\\Костя\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\configparser.py\", line 1050, in _read\n      ParsingError._raise_all(self._read_inner(fp, fpname))\n                              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^\n    File \"C:\\Users\\Костя\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\configparser.py\", line 1058, in _read_inner\n      for st.lineno, line in enumerate(map(Line, fp), start=1):\n                             ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n    File \"<frozen codecs>\", line 325, in decode\n  UnicodeDecodeError: 'utf-8' codec can't decode byte 0xca in position 33: invalid continuation byte\n  \n  ERROR: Unhandled python exception\n  \n      This is a Meson bug and should be reported!\n  [end of output]\n  \n  note: This error originates from a subprocess, and is likely not a problem with pip.\n\n[notice] A new release of pip is available: 24.2 -> 26.3.1\n[notice] To update, run: python.exe -m pip install --upgrade pip\nerror: metadata-generation-failed\n\nEncountered error while generating package metadata.\n\nSee above for output.\n\nnote: This is an issue with the package mentioned above, not pip.\nhint: See above for details.\n"
+  },
+  "task4": {
+    "a_live_subtitles": "speed -> tiny.en or base.en",
+    "b_archive_lecture": "accuracy -> small.en",
+    "c_on_device_voice": "speed/energy -> tiny.en"
+  }
+}

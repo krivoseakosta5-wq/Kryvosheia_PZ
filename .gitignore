@@ -22,3 +22,15 @@ venv/
 rundir/
 gearbolt/
 FashionMNIST/
+# 3.3 generated artifacts
+module-03-generative-ai/3.3-voice-rag-assistant/assets/tts_*.wav
+module-03-generative-ai/3.3-voice-rag-assistant/assets/demo_speech_corrupted.wav
+module-03-generative-ai/3.3-voice-rag-assistant/assets/demo_speech.mp3
+module-03-generative-ai/3.3-voice-rag-assistant/assets/demo_speech.opus
+module-03-generative-ai/3.3-voice-rag-assistant/assets/input_*.txt
+module-03-generative-ai/3.3-voice-rag-assistant/assets/chroma_db/
+
+# heavy module-02 artifacts
+rundir/
+gearbolt/
+FashionMNIST/

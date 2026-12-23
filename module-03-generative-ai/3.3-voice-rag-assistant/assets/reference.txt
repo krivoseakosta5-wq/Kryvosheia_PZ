@@ -1,0 +1,1 @@
+Attention lets a transformer look at every word in a sentence at once. This is different from an older recurrent network, which reads text one word at a time. Modern speech recognition systems also rely on this same transformer architecture to convert spoken audio into written text.
