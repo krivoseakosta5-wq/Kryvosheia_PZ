@@ -1,0 +1,15 @@
+CMD: C:\Users\Костя\artificial-systems-course\modules\01-classical-ml\.venv\Scripts\python.exe assets/build_capstone_index.py
+CWD: C:\Users\Костя\artificial-systems-course\modules\04-agentic-ai\4.3-practical-react-agent-tools-capstone
+RETURNCODE: 0
+TIME: 20.2s
+--- STDOUT ---
+Lesson files indexed: 12
+Total chunks: 223
+Index built at C:\Users\Костя\artificial-systems-course\modules\04-agentic-ai\4.3-practical-react-agent-tools-capstone\assets\chroma_db/
+
+--- STDERR ---
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 2399.22it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+

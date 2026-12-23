@@ -1,0 +1,52 @@
+CMD: C:\Users\Костя\artificial-systems-course\modules\01-classical-ml\.venv\Scripts\python.exe assets/compare_baseline.py
+CWD: C:\Users\Костя\artificial-systems-course\modules\04-agentic-ai\4.3-practical-react-agent-tools-capstone
+RETURNCODE: 0
+TIME: 46.8s
+--- STDOUT ---
+=== No-tool baseline ===
+  What is 84 times 17?
+    true=1428  model said: '1428'
+  How many minutes are in 3 hours?
+    true=180  model said: '180'
+  What is 250 divided by 5?
+    true=50  model said: '50'
+  Convert 90 minutes into hours.
+    true=1.5  model said: '1.5 hours'
+  What is 12 squared, i.e. 12 * 12?
+    true=144  model said: '144'
+  How many seconds are in 5 minutes?
+    true=300  model said: '300 seconds'
+
+=== 1-tool (calculator only) ===
+  [EXECUTED] What is 84 times 17?
+    -> calculator({'expression': '84 * 17'}) = 1428
+  [NO_TOOL_CALL_SILENT] How many minutes are in 3 hours?
+    -> 
+  [EXECUTED] What is 250 divided by 5?
+    -> calculator({'expression': '250 / 5'}) = 50.0
+  [NO_TOOL_CALL_SILENT] Convert 90 minutes into hours.
+    -> 
+  [CALL_EXECUTION_ERROR] What is 12 squared, i.e. 12 * 12?
+    -> calculator({'expression': '12 squared'}) -> invalid syntax (<string>, line 1)
+  [EXECUTED] How many seconds are in 5 minutes?
+    -> calculator({'expression': '5 * 60'}) = 300
+
+=== 2-tool (calculator + convert_time) ===
+  [EXECUTED] What is 84 times 17?
+    -> calculator({'expression': '84 * 17'}) = 1428
+  [NO_TOOL_CALL_SILENT] How many minutes are in 3 hours?
+    -> 
+  [EXECUTED] What is 250 divided by 5?
+    -> calculator({'expression': '250 / 5'}) = 50.0
+  [NO_TOOL_CALL_SILENT] Convert 90 minutes into hours.
+    -> 
+  [CALL_EXECUTION_ERROR] What is 12 squared, i.e. 12 * 12?
+    -> calculator({'expression': '12 squared'}) -> invalid syntax (<string>, line 1)
+  [EXECUTED] How many seconds are in 5 minutes?
+    -> convert_time({'value': 300, 'from_unit': 'minutes', 'to_unit': 'seconds'}) = 18000.0
+
+--- STDERR ---
+C:\Users\Костя\artificial-systems-course\modules\01-classical-ml\.venv\Lib\site-packages\huggingface_hub\utils\_validators.py:205: UserWarning: The `local_dir_use_symlinks` argument is deprecated and ignored in `hf_hub_download`. Downloading to a local directory does not use symlinks anymore.
+  warnings.warn(
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+

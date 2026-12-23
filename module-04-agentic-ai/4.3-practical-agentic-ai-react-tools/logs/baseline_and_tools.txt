@@ -1,0 +1,35 @@
+=== BASELINE QUESTION ===
+How many words are in lesson 3.1's README, and if each word takes 0.4 seconds to read aloud, how many minutes would the whole thing take to read? Also, according to the glossary, what does 'ReAct' mean?
+
+=== BASELINE ANSWER (t=8.6s) ===
+I'm sorry, but I don't have access to external databases or files, including specific lesson files or READMEs. If you can provide me with the text from lesson 3.1's README, I can help you count the words and calculate the time it would take to read them aloud. Additionally, if you can share the relevant section of the glossary that defines 'ReAct,' I can explain its meaning to you. Please paste the text here, and I'll assist you further!
+
+=== BROKEN TOOL QUESTION ===
+What is the current weather in Kyiv?
+
+=== RESPONSE (t=7.6s) ===
+([{'role': 'model', 'text': 'Thought: To find the current weather in Kyiv, I would need to use a weather service or API that provides real-time weather updates. However, I do not have access to such tools directly. I can only provide information based on the tools available to me, which do not include weather services.\n\nAction: N/A\n\n'}], 6.118188858032227)
+
+=== CAPSTONE TOOLS TEST ===
+
+classify_theme_category -> Computer Vision (confidence 0.22)
+
+retrieve_course_info('Computer Vision') -> [modules\02-neural-networks-cv\2.1-lecture-neural-networks-intro\README.md] Lesson: Session 2.1. Artificial Neural Networks: From the Perceptron to Deep Learning
+Section: Detailed lesson material > Recognizing these architectures in products you already use
+
+The table above is abstract on purpose — it's meant to transfer to any input
+with the matching structure. Concretely, though, each row is already running
+inside apps on your phone right now:
+
+| Product | Architecture 
+---
+[modules\02-neural-networks-cv\2.3-practical-fnn-cnn-object-detection\README.md] Lesson: Session 2.3. Practical: Feedforward and Convolutional Networks, Object Detection
+Section: Detailed lesson material > From classifying one object to finding many
+
+The CNN above answered a single question per image — which of 10 classes
+is this? The final stretch of this lesson asks a harder question: for a
+photo containing an unknown number of objects, what are they, and where?
+
+calculator('6 * 5') -> 30
+
+QUESTION in capstone_tools: My course-project idea: a detector that flags whether factory workers are wearing safety helmets in video. Which course-project theme category does this fit best? What course material should I review before starting? And if I have 6 weeks with 5 hours per week to work on it, how many total hours will I have?

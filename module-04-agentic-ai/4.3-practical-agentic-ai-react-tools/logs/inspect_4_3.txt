@@ -1,0 +1,271 @@
+=== LESSON DIR ===
+C:\Users\Костя\artificial-systems-course\modules\04-agentic-ai\4.3-practical-react-agent-tools-capstone
+
+=== FILES IN assets/ ===
+build_capstone_index.py  (3199 bytes)
+capstone_agent.py  (3570 bytes)
+capstone_agent_native.py  (2345 bytes)
+capstone_tools.py  (4656 bytes)
+compare_baseline.py  (3126 bytes)
+react_agent.py  (4979 bytes)
+tool_calling_agent.py  (3473 bytes)
+
+=== MODULE SIGNATURES / KEY LINES ===
+
+--- react_agent.py ---
+"""A from-scratch ReAct agent: no agent framework, just a text loop.
+
+Run from this lesson's folder (after `pip install -r ../requirements.txt`):
+    python assets/react_agent.py
+"""
+import re
+import time
+from pathlib import Path
+
+from llama_cpp import Llama
+
+REPO_ROOT = Path(__file__).resolve().parents[4]
+
+LESSON_PATHS = {
+    "3.1": "modules/03-generative-ai-llm/3.1-lecture-genai-llm-intro/README.md",
+    "3.2": "modules/03-generative-ai-llm/3.2-group_work-prompt-engineering/README.md",
+    "3.3": "modules/03-generative-ai-llm/3.3-group_work-rag-assistants/README.md",
+}
+
+GLOSSARY = {
+    "react": "Reasoning + Acting -- an agent pattern that interleaves reasoning "
+             "steps with tool-use actions and their real observations.",
+    "rag": "Retrieval-Augmented Generation -- retrieving relevant documents and "
+           "feeding them into an LLM's context before it generates an answer.",
+    "llm": "Large Language Model -- a decoder-only transformer trained to "
+           "predict the next token, given every token so far.",
+    "agent": "A system that uses an LLM to decide which actions to take, "
+             "observes the real results, and iterates toward a goal.",
+}
+
+
+def calculator(expression):
+    try:
+        return str(eval(expression, {"__builtins__": {}}))
+    except Exception as e:
+        return f"ERROR: {e}"
+
+
+def word_count(lesson_id):
+    path = LESSON_PATHS.get(lesson_id.strip())
+DEFS: def calculator(expression): | def word_count(lesson_id): | def define(term): | def parse_action(text): | def run_agent(question, max_steps=6, verbose=True):
+
+--- compare_baseline.py ---
+"""Mandatory baseline comparison for lesson 4.5: a plain no-tool LLM call
+vs. the 1-tool and 2-tool native-function-calling agent, on the same 6
+questions. Run from this lesson's folder:
+    python assets/compare_baseline.py
+"""
+import json
+
+from llama_cpp import Llama
+
+from tool_calling_agent import CALCULATOR_SCHEMA, CONVERT_TIME_SCHEMA, TOOLS_IMPL
+
+QUESTIONS = [
+    ("What is 84 times 17?", 1428),
+    ("How many minutes are in 3 hours?", 180),
+    ("What is 250 divided by 5?", 50),
+    ("Convert 90 minutes into hours.", 1.5),
+    ("What is 12 squared, i.e. 12 * 12?", 144),
+    ("How many seconds are in 5 minutes?", 300),
+]
+
+
+def run_baseline(llm, question):
+    out = llm.create_chat_completion(
+        messages=[{"role": "user", "content": question + " Answer with just the final number."}],
+        max_tokens=20, temperature=0.0,
+    )
+    return out["choices"][0]["message"]["content"].strip()
+
+
+def run_tool_trial(llm, tools, question):
+    out = llm.create_chat_completion(
+        messages=[{"role": "user", "content": question}],
+        tools=tools, tool_choice="auto", max_tokens=150, temperature=0.0,
+    )
+    msg = out["choices"][0]["message"]
+    tool_calls = msg.get("tool_calls") or []
+    if not tool_calls:
+        content = msg.get("content") or ""
+        return ("NO_TOOL_CALL", content) if content else ("NO_TOOL_CALL_SILENT", "")
+    tc = tool_calls[0]
+DEFS: def run_baseline(llm, question): | def run_tool_trial(llm, tools, question):
+
+--- tool_calling_agent.py ---
+"""Lesson 4.4's agent, extended with native (schema-based) tool calling
+instead of free-text Action: parsing. Run from this lesson's folder
+(after `pip install -r ../requirements.txt`):
+    python assets/tool_calling_agent.py
+"""
+import json
+import time
+
+from llama_cpp import Llama
+
+CALCULATOR_SCHEMA = {
+    "type": "function",
+    "function": {
+        "name": "calculator",
+        "description": "Evaluate a Python math expression (numbers and "
+                        "+ - * / ** operators only, no words) and return "
+                        "the numeric result",
+        "parameters": {
+            "type": "object",
+            "properties": {"expression": {"type": "string", "description": "e.g. '12 * 12'"}},
+            "required": ["expression"],
+        },
+    },
+}
+
+CONVERT_TIME_SCHEMA = {
+    "type": "function",
+    "function": {
+        "name": "convert_time",
+        "description": "Convert a time value between seconds, minutes, and hours",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "value": {"type": "number"},
+                "from_unit": {"type": "string", "enum": ["seconds", "minutes", "hours"]},
+                "to_unit": {"type": "string", "enum": ["seconds", "minutes", "hours"]},
+            },
+            "required": ["value", "from_unit", "to_unit"],
+        },
+    },
+DEFS: def calculator(expression): | def convert_time(value, from_unit, to_unit): | def run_agent(question, tools_schema, max_steps=6, verbose=True):
+
+--- capstone_tools.py ---
+"""The capstone agent's three tools, one per prior module:
+- classify_theme_category: Module 1's classical ML (TF-IDF + LogisticRegression)
+- retrieve_course_info: Module 3's RAG retrieval (sentence-transformers + Chroma)
+- calculator: the same tool used throughout Module 4
+
+Shared by capstone_agent.py (the working free-text ReAct version) and
+capstone_agent_native.py (the native tool-calling attempt that gets stuck
+in a repetition loop -- see this lesson's README for the full story).
+"""
+import re
+from pathlib import Path
+
+import chromadb
+from sentence_transformers import SentenceTransformer
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+
+REPO_ROOT = Path(__file__).resolve().parents[4]
+DB_PATH = Path(__file__).parent / "chroma_db"
+
+# --- Tool 1: classify_theme_category (Module 1: classical ML) ----------
+
+def _load_theme_classifier():
+    themes_text = (REPO_ROOT / "course-project/themes.md").read_text(encoding="utf-8")
+    sections = re.split(r"^## ", themes_text, flags=re.MULTILINE)
+    train = []
+    for sec in sections[1:]:
+        lines = sec.splitlines()
+        category = lines[0].strip()
+        for line in lines[1:]:
+            m = re.match(r"^\d+\.\s+(.*)", line.strip())
+            if m:
+                train.append((m.group(1), category))
+    vec = TfidfVectorizer()
+    X = vec.fit_transform([t for t, c in train])
+    clf = LogisticRegression(max_iter=1000)
+    clf.fit(X, [c for t, c in train])
+    return vec, clf
+
+
+DEFS: def _load_theme_classifier(): | def classify_theme_category(project_description): | def retrieve_course_info(query): | def calculator(expression):
+
+--- capstone_agent_native.py ---
+"""First attempt at the capstone agent: lesson 4.5's native tool-calling
+loop, given all three tools at once. Kept deliberately as-is -- this is
+the version that gets stuck in a repetition loop and never reaches a
+Final Answer (see this lesson's README for the full transcript and
+diagnosis). Compare against capstone_agent.py, the working version.
+
+Run from this lesson's folder:
+    python assets/capstone_agent_native.py
+"""
+import json
+import time
+
+from llama_cpp import Llama
+
+from capstone_tools import QUESTION, TOOLS_IMPL, TOOLS_SCHEMA
+
+
+def run_agent(question, max_steps=6, verbose=True):
+    llm = Llama.from_pretrained(
+        repo_id="bartowski/microsoft_Phi-4-mini-instruct-GGUF",
+        filename="*Q4_K_M.gguf", n_ctx=4096, verbose=False,
+        chat_format="chatml-function-calling",
+    )
+    messages = [{"role": "user", "content": question}]
+    t0 = time.time()
+    for step in range(max_steps):
+        out = llm.create_chat_completion(
+            messages=messages, tools=TOOLS_SCHEMA, tool_choice="auto",
+            max_tokens=350, temperature=0.0,
+        )
+        msg = out["choices"][0]["message"]
+        tool_calls = msg.get("tool_calls") or []
+        if verbose:
+            print(f"--- step {step} ---")
+            for tc in tool_calls:
+                print(f"tool_call: {tc['function']['name']}({tc['function']['arguments']})")
+
+        if not tool_calls:
+            if verbose:
+                print(f"\nTotal time: {time.time() - t0:.1f}s")
+DEFS: def run_agent(question, max_steps=6, verbose=True):
+
+--- capstone_agent.py ---
+"""The capstone agent: lesson 4.4's from-scratch, free-text ReAct loop,
+extended with one worked example in the system prompt (this lesson's fix
+for the argument-substitution bug -- see the README) and three tools
+spanning Modules 1, 3, and 4: classify_theme_category, retrieve_course_info,
+and calculator.
+
+Run from this lesson's folder, after building the index with
+build_capstone_index.py:
+    python assets/capstone_agent.py
+"""
+import re
+import time
+
+from llama_cpp import Llama
+
+from capstone_tools import QUESTION, TOOLS_IMPL
+
+SYSTEM_PROMPT = """You are an assistant that answers by reasoning step by step and using tools.
+You have access to these tools:
+- classify_theme_category(project_description): classifies a course-project idea into one of 6 categories (Classical Machine Learning, Computer Vision, NLP and Large Language Models, Generative AI, Voice Technologies, Agentic AI)
+- retrieve_course_info(query): retrieves relevant passages from this course's own Module 1-4 lesson materials
+- calculator(expression): evaluates a math expression
+
+Use exactly this format, one step at a time. Put the REAL argument VALUE
+inside the parentheses -- never the parameter's name.
+
+Example of a correctly filled-in step:
+Thought: I need to classify this idea.
+Action: classify_theme_category("a chatbot that answers questions about a legal document")
+Observation: NLP and Large Language Models (confidence 0.31)
+
+Now solve the real question the same way, repeating Thought/Action/Observation
+as needed, up to 6 times, using each relevant tool only ONCE, then:
+Thought: I now know the final answer
+Final Answer: <the answer, addressing every part of the question>
+
+Stop generating after you output an Observation line -- wait for the real observation.
+"""
+
+
+DEFS: def parse_action(text): | def run_agent(question, max_steps=6, verbose=True):
